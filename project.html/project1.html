@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Brand — Web, Careers, Code</title>
+<meta name="description" content="Website development, career guidance, coding sessions and tech support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   1. CUSTOMIZATION TOKENS — edit colors, fonts, spacing here
+   ============================================================ */
+:root{
+  --bg: #F1EEE6;
+  --bg-alt: #E7E2D5;
+  --card: #FFFFFF;
+  --ink: #201F1A;
+  --ink-soft: #5B594E;
+  --line: #D9D3C2;
+  --accent: #245C4B; /* primary — teal */
+  --accent-2: #B8842E; /* secondary — mustard */
+  --accent-ink:#FFFFFF; /* text on accent bg */
+  --radius: 6px;
+  --maxw: 1120px;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+[data-theme="dark"]{
+  --bg: #14181A;
+  --bg-alt: #1A1F21;
+  --card: #1E2427;
+  --ink: #ECEAE2;
+  --ink-soft: #A7A69B;
+  --line: #2B3235;
+  --accent: #57B497;
+  --accent-2: #E0B15C;
+  --accent-ink:#0E1213;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  transition:background .3s ease, color .3s ease;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{
+  font-size:13px;color:var(--ink-soft);
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent-2)}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-0.01em}
+h2{font-size:clamp(28px,4vw,40px);max-width:20ch}
+p{color:var(--ink-soft);max-width:62ch}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.section-alt{background:var(--bg-alt)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 22px;border-radius:var(--radius);
+  font-size:15px;font-weight:600;
+  border:1px solid var(--ink);
+  transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{opacity:.88}
+.btn-outline{background:transparent;color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--bg)}
+.btn-full{width:100%;justify-content:center}
+
+/* ---------------- Header ---------------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--font-display);font-size:22px;font-weight:600;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:14.5px;color:var(--ink-soft);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.theme-toggle{
+  width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.menu-btn{display:none;font-size:22px}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .nav-actions .btn-primary{display:none}
+}
+.mobile-menu{
+  display:none;flex-direction:column;gap:2px;
+  border-bottom:1px solid var(--line);background:var(--bg);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 28px;border-top:1px solid var(--line);font-size:15px}
+
+/* ---------------- Hero ---------------- */
+.hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tag{
+  font-size:12.5px;padding:6px 12px;border:1px solid var(--line);
+  border-radius:100px;color:var(--ink-soft);
+}
+.hero h1{
+  font-size:clamp(38px,6vw,68px);line-height:1.05;max-width:14ch;
+  opacity:0;transform:translateY(16px);animation:rise .7s ease forwards;
+}
+.hero p.lead{
+  font-size:18px;margin-top:22px;max-width:52ch;
+  opacity:0;transform:translateY(16px);animation:rise .7s ease .12s forwards;
+}
+.hero-actions{
+  display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;
+  opacity:0;transform:translateY(16px);animation:rise .7s ease .24s forwards;
+}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  .hero h1,.hero p.lead,.hero-actions{animation:none;opacity:1;transform:none}
+}
+
+/* ---------------- Services ---------------- */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.service-card{
+  background:var(--card);padding:32px 26px;cursor:pointer;
+  transition:background .2s ease;
+}
+.service-card:hover{background:var(--bg-alt)}
+.service-icon{font-size:26px;margin-bottom:22px}
+.service-label{font-size:12px;letter-spacing:.02em;color:var(--accent-2);margin-bottom:6px}
+.service-card h3{font-size:19px;margin-bottom:10px}
+.service-card p{font-size:14.5px;max-width:none}
+@media (max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid-4{grid-template-columns:1fr}}
+
+/* ---------------- About ---------------- */
+.about-wrap{display:grid;grid-template-columns:220px 1fr;gap:52px;align-items:start;margin-top:48px}
+.avatar{
+  width:220px;height:220px;border-radius:50%;
+  background:var(--bg-alt);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:64px;
+}
+.about-links{display:flex;gap:18px;margin-top:24px;flex-wrap:wrap}
+.about-links a{font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.about-links a:hover{border-color:var(--ink)}
+@media (max-width:700px){.about-wrap{grid-template-columns:1fr}.avatar{width:140px;height:140px;font-size:44px}}
+
+/* ---------------- Career / Courses ---------------- */
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.field-card{background:var(--card);padding:26px 18px;text-align:center;cursor:pointer;transition:background .2s}
+.field-card:hover{background:var(--bg-alt)}
+.field-icon{font-size:24px;margin-bottom:14px}
+.field-card h4{font-size:14.5px;font-weight:600;font-family:var(--font-body)}
+@media (max-width:760px){.grid-5{grid-template-columns:repeat(2,1fr)}}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.course-card{background:var(--card);padding:30px}
+.course-level{font-size:12px;color:var(--accent-2);margin-bottom:6px}
+.course-card h3{font-size:20px;margin-bottom:8px}
+@media (max-width:700px){.grid-2{grid-template-columns:1fr}}
+
+/* ---------------- Why ---------------- */
+.why-list{margin-top:44px;border-top:1px solid var(--line)}
+.why-item{
+  display:grid;grid-template-columns:44px 1fr;gap:20px;
+  padding:26px 0;border-bottom:1px solid var(--line);
+}
+.why-item .why-icon{font-size:22px}
+.why-item h3{font-size:18px;margin-bottom:6px}
+.why-item p{font-size:14.5px}
+
+/* ---------------- Reviews ---------------- */
+.reviews-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;margin-top:48px}
+.review-form{background:var(--card);border:1px solid var(--line);padding:28px;border-radius:var(--radius)}
+.review-form h3{font-size:18px;margin-bottom:18px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:6px}
+.field input,.field textarea{
+  width:100%;padding:11px 12px;border:1px solid var(--line);
+  border-radius:4px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:14.5px;
+}
+.field textarea{resize:vertical;min-height:80px}
+.star-input{display:flex;gap:4px;font-size:22px;cursor:pointer}
+.star-input span{color:var(--line)}
+.star-input span.active{color:var(--accent-2)}
+.review-list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.sort-tabs{display:flex;gap:6px}
+.sort-tabs button{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:100px;color:var(--ink-soft)}
+.sort-tabs button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.review-item{border-bottom:1px solid var(--line);padding:18px 0}
+.review-item .stars{color:var(--accent-2);font-size:14px;margin-bottom:4px}
+.review-item .rname{font-weight:600;font-size:14.5px}
+.review-item p{font-size:14.5px;margin-top:6px}
+.empty-state{color:var(--ink-soft);font-size:14.5px;padding:20px 0}
+
+/* ---------------- FAQ ---------------- */
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 0;font-size:16px;font-weight:600;cursor:pointer;
+}
+.faq-q .plus{font-size:20px;color:var(--accent-2);transition:transform .25s ease}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding-bottom:20px;font-size:14.5px}
+
+/* ---------------- Contact ---------------- */
+.contact-wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;margin-top:20px}
+.contact-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------------- Footer ---------------- */
+footer{padding:48px 0;font-size:13.5px;color:var(--ink-soft)}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+
+/* ---------------- Modal ---------------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);
+  display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  max-width:420px;width:100%;padding:30px;position:relative;
+}
+.modal-close{position:absolute;top:16px;right:18px;font-size:18px;color:var(--ink-soft)}
+.modal h3{font-size:20px;margin-bottom:8px}
+.modal p.hint{font-size:13.5px;margin-bottom:20px}
+.service-radio{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:8px;font-size:14.5px;cursor:pointer}
+.service-radio.selected{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, transparent)}
+
+/* ---------------- Chat widget ---------------- */
+.chat-fab{
+  position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;
+  background:var(--accent);color:var(--accent-ink);font-size:22px;
+  display:flex;align-items:center;justify-content:center;z-index:90;
+  box-shadow:0 6px 18px rgba(0,0,0,.2);
+}
+.chat-panel{
+  position:fixed;bottom:92px;right:24px;width:320px;max-width:88vw;height:420px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  display:none;flex-direction:column;z-index:90;overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+.chat-panel.open{display:flex}
+.chat-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.chat-head strong{font-size:14.5px}
+.chat-head span{font-size:12px;color:var(--ink-soft)}
+.chat-body{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{font-size:13.5px;padding:9px 12px;border-radius:10px;max-width:85%}
+.chat-msg.bot{background:var(--bg-alt);align-self:flex-start}
+.chat-msg.user{background:var(--accent);color:var(--accent-ink);align-self:flex-end}
+.chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px}
+.chat-quick button{font-size:12px;border:1px solid var(--line);border-radius:100px;padding:6px 10px}
+.chat-input-row{display:flex;border-top:1px solid var(--line)}
+.chat-input-row input{flex:1;border:none;background:transparent;padding:12px 14px;font-size:13.5px;color:var(--ink)}
+.chat-input-row button{padding:0 16px;color:var(--accent)}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header>
+  <div class="container nav">
+    <a href="#hero" class="logo"><span>◆</span> <span id="brandNameHeader">Your Brand</span></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#careers">Careers</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="btn btn-primary" id="openBookingTop">Book Session</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#careers">Careers</a>
+    <a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="tag">Website Dev</span>
+      <span class="tag">Career Guidance</span>
+      <span class="tag">Coding Sessions</span>
+      <span class="tag">Tech Support</span>
+    </div>
+    <h1>Shape your future with clarity.</h1>
+    <p class="lead">From building fast, modern websites to guiding engineering students toward the right career path — this is where your next step starts.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="openBookingHero">Book a session</button>
+      <a href="#services" class="btn btn-outline">Explore services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section id="services">
+  <div class="container">
+    <div class="eyebrow">What we offer</div>
+    <h2>Four ways we can help you</h2>
+    <p style="margin-top:10px">Tap any service to start a booking — it opens straight into WhatsApp.</p>
+    <div class="grid-4" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about" class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Meet the founder</div>
+    <h2>Put a face to the work</h2>
+    <div class="about-wrap">
+      <div class="avatar">🧑‍💻</div>
+      <div>
+        <h3 style="font-size:26px;margin-bottom:6px">Your Name</h3>
+        <p style="color:var(--accent-2);font-size:14px;margin-bottom:16px">Title · Title · Title</p>
+        <p>Write one or two sentences about who you are, what you do, and why you started this. Keep it plain and specific — say what you actually build and who you help.</p>
+        <p style="margin-top:12px">A second paragraph on how the different parts of your work — development, mentorship, teaching, support — fit together under one roof.</p>
+        <div class="about-links">
+          <a href="#" target="_blank">🔗 LinkedIn</a>
+          <a href="mailto:you@example.com">✉ Email</a>
+          <a href="#" target="_blank">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CAREER PATHS
+     ============================================================ -->
+<section id="careers">
+  <div class="container">
+    <div class="eyebrow">Engineering career paths</div>
+    <h2>Find where you fit</h2>
+    <p style="margin-top:10px">Tap a field to open it, then book a guidance session.</p>
+    <div class="grid-5" id="careerGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COURSES
+     ============================================================ -->
+<section class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Coding courses</div>
+    <h2>Learn to build, one concept at a time</h2>
+    <p style="margin-top:10px">Beginner-friendly sessions with real projects, not just theory.</p>
+    <div class="grid-2" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY US
+     ============================================================ -->
+<section id="why">
+  <div class="container">
+    <div class="eyebrow">Why people choose us</div>
+    <h2>What you're actually getting</h2>
+    <div class="why-list" id="whyList"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REVIEWS
+     ============================================================ -->
+<section id="reviews" class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Reviews</div>
+    <h2>What clients say</h2>
+    <p style="margin-top:10px">Real feedback, stored right in this page. Add yours below.</p>
+
+    <div class="reviews-wrap">
+      <div class="review-form">
+        <h3>Write a review</h3>
+        <div class="field">
+          <label for="rvName">Your name</label>
+          <input type="text" id="rvName" placeholder="Jane Doe">
+        </div>
+        <div class="field">
+          <label>Your rating</label>
+          <div class="star-input" id="starInput">
+            <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rvText">Your review</label>
+          <textarea id="rvText" placeholder="Share your experience..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" id="submitReview">Submit review</button>
+      </div>
+
+      <div>
+        <div class="review-list-head">
+          <strong id="reviewCount">0 reviews</strong>
+          <div class="sort-tabs">
+            <button data-sort="newest" class="active">Newest</button>
+            <button data-sort="highest">Highest</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section id="faq">
+  <div class="container">
+    <div class="eyebrow">FAQ</div>
+    <h2>Common questions</h2>
+    <div id="faqList" style="margin-top:36px"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact" class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Contact</div>
+    <h2>Need help? Reach out anytime.</h2>
+    <div class="contact-wrap">
+      <div>
+        <p><strong style="color:var(--ink)">Email</strong><br>you@example.com</p>
+        <p style="margin-top:12px">Send a message and get a personal reply within 24 hours.</p>
+      </div>
+      <div class=

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praveen Kumar — B.Tech CSE (AI/ML) | Developer & Builder</title>
+<meta name="description" content="Portfolio of Praveen Kumar, B.Tech CSE (AI/ML) student, software developer, and founder of PS Esports India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   1. CUSTOMIZATION TOKENS 
+   ============================================================ */
+:root{
+  --bg: #F1EEE6;
+  --bg-alt: #E7E2D5;
+  --card: #FFFFFF;
+  --ink: #201F1A;
+  --ink-soft: #5B594E;
+  --line: #D9D3C2;
+  --accent: #245C4B; 
+  --accent-2: #B8842E; 
+  --accent-ink:#FFFFFF; 
+  --radius: 6px;
+  --maxw: 1120px;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+[data-theme="dark"]{
+  --bg: #14181A;
+  --bg-alt: #1A1F21;
+  --card: #1E2427;
+  --ink: #ECEAE2;
+  --ink-soft: #A7A69B;
+  --line: #2B3235;
+  --accent: #57B497;
+  --accent-2: #E0B15C;
+  --accent-ink:#0E1213;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  transition:background .3s ease, color .3s ease;
+}
+img{max-width:100%;display:block; object-fit: cover;}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{
+  font-size:13px;color:var(--ink-soft);
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent-2)}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-0.01em}
+h2{font-size:clamp(28px,4vw,40px);max-width:20ch}
+p{color:var(--ink-soft);max-width:62ch}
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.section-alt{background:var(--bg-alt)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 22px;border-radius:var(--radius);
+  font-size:15px;font-weight:600;
+  border:1px solid var(--ink);
+  transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{opacity:.88}
+.btn-outline{background:transparent;color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--bg)}
+.btn-full{width:100%;justify-content:center}
+
+/* ---------------- Header ---------------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--font-display);font-size:22px;font-weight:600;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:14.5px;color:var(--ink-soft);transition:color .2s; font-weight: 500;}
+.nav-links a:hover{color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.theme-toggle{
+  width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.menu-btn{display:none;font-size:22px}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .nav-actions .btn-primary{display:none}
+}
+.mobile-menu{
+  display:none;flex-direction:column;gap:2px;
+  border-bottom:1px solid var(--line);background:var(--bg);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 28px;border-top:1px solid var(--line);font-size:15px}
+
+/* ---------------- Hero ---------------- */
+.hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tag{
+  font-size:12.5px;padding:6px 12px;border:1px solid var(--line);
+  border-radius:100px;color:var(--ink-soft); font-weight: 500;
+  background: var(--card);
+}
+.hero h1{
+  font-size:clamp(38px,6vw,62px);line-height:1.1;max-width:16ch;
+  opacity:0;transform:translateY(16px);animation:rise .7s ease forwards;
+}
+.hero p.lead{
+  font-size:18px;margin-top:22px;max-width:56ch;
+  opacity:0;transform:translateY(16px);animation:rise .7s ease .12s forwards;
+}
+.hero-actions{
+  display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;
+  opacity:0;transform:translateY(16px);animation:rise .7s ease .24s forwards;
+}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+/* ---------------- Projects (Formerly Services) ---------------- */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.service-card{
+  background:var(--card);padding:32px 26px;
+  transition:background .2s ease;
+}
+.service-card:hover{background:var(--bg-alt)}
+.service-icon{font-size:26px;margin-bottom:22px}
+.service-label{font-size:12px;letter-spacing:.02em;color:var(--accent-2);margin-bottom:6px; font-weight: 600;}
+.service-card h3{font-size:19px;margin-bottom:10px}
+.service-card p{font-size:14.5px;max-width:none}
+.service-card ul { margin-top: 12px; font-size: 13.5px; color: var(--ink-soft); padding-left: 16px; list-style-type: disc; }
+@media (max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid-4{grid-template-columns:1fr}}
+
+/* ---------------- About ---------------- */
+.about-wrap{display:grid;grid-template-columns:220px 1fr;gap:52px;align-items:start;margin-top:48px}
+.avatar{
+  width:220px;height:220px;border-radius:12px; /* Changed to soft square for passport photo */
+  background:var(--bg-alt);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:64px;
+  overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.about-links{display:flex;gap:18px;margin-top:24px;flex-wrap:wrap}
+.about-links a{font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:2px; font-weight: 500;}
+.about-links a:hover{border-color:var(--ink)}
+@media (max-width:700px){.about-wrap{grid-template-columns:1fr}.avatar{width:160px;height:160px;}}
+
+/* ---------------- Achievements & Skills ---------------- */
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.field-card{background:var(--card);padding:26px 18px;text-align:center;transition:background .2s}
+.field-card:hover{background:var(--bg-alt)}
+.field-icon{font-size:24px;margin-bottom:14px}
+.field-card h4{font-size:14.5px;font-weight:600;font-family:var(--font-body); color: var(--ink);}
+.field-card p {font-size: 12px; margin-top: 6px; color: var(--ink-soft);}
+@media (max-width:900px){.grid-5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.grid-5{grid-template-columns:repeat(2,1fr)}}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.course-card{background:var(--card);padding:30px}
+.course-level{font-size:12px;color:var(--accent-2);margin-bottom:6px; font-weight: 600; text-transform: uppercase;}
+.course-card h3{font-size:20px;margin-bottom:8px}
+@media (max-width:700px){.grid-2{grid-template-columns:1fr}}
+
+/* ---------------- Contact ---------------- */
+.contact-wrap{display:grid;grid-template-columns: 1fr 1fr; gap:32px; margin-top:40px}
+.contact-item { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.contact-item h4 { font-size: 16px; margin-bottom: 8px; color: var(--ink); }
+.contact-item p { font-size: 14.5px; color: var(--ink-soft); }
+
+/* ---------------- Footer ---------------- */
+footer{padding:48px 0;font-size:13.5px;color:var(--ink-soft); text-align: center; border-top: 1px solid var(--line);}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header>
+  <div class="container nav">
+    <a href="#hero" class="logo"><span>◆</span> <span id="brandNameHeader">Praveen Kumar</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#vision">Vision</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <a href="https://github.com/praveenkumar7206" target="_blank" class="btn btn-primary">GitHub</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#vision">Vision</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-tags">
+      <span class="tag">B.Tech CSE (AI/ML)</span>
+      <span class="tag">Python & Java</span>
+      <span class="tag">Web Dev</span>
+      <span class="tag">PS Esports India</span>
+    </div>
+    <h1>Building tech to solve meaningful problems.</h1>
+    <p class="lead">I am a developer, builder, and B.Tech CSE (AI/ML) student at GLA University. Currently building a strong foundation in Full-Stack Development and DSA, while exploring new startup ideas.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://www.linkedin.com/in/praveen-kumar-9b52ab431/" target="_blank" class="btn btn-outline">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about" class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Who I am</div>
+    <h2>Driven by technology and entrepreneurship.</h2>
+    <div class="about-wrap">
+      <div class="avatar">
+        <!-- Make sure to convert your PDF to a standard image format (JPG/PNG) for the web! -->
+        <embed src="PHOTO.pdf" type="application/PDF" width="150VH" height="150VH">
+      </div>
+      <div>
+        <h3 style="font-size:26px;margin-bottom:6px">Praveen Kumar</h3>
+        <p style="color:var(--accent-2);font-size:14px;margin-bottom:16px; font-weight: 600;">1st Year B.Tech CSE (AI/ML) · GLA University · Class of 2030</p>
+        <p>I am a B.Tech student passionate about technology, problem-solving, and entrepreneurship. I am actively developing strong foundations in programming, Data Structures & Algorithms, and Full-Stack Development.</p>
+        <p style="margin-top:12px">My long-term goal is to become a skilled technology professional and entrepreneur. I want to use technology to solve real-world problems, build innovative products, and eventually create impactful startups.</p>
+        <div class="about-links">
+          <a href="https://www.linkedin.com/in/praveen-kumar-9b52ab431/" target="_blank">🔗 LinkedIn</a>
+          <a href="https://github.com/praveenkumar7206" target="_blank">💻 GitHub</a>
+          <a href="https://leetcode.com/u/praveenkr7206/" target="_blank">⌨️ LeetCode</a>
+          <a href="mailto:PRAVEENKUMARPS7206@GMAIL.COM">✉ Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROJECTS
+     ============================================================ -->
+<section id="projects">
+  <div class="container">
+    <div class="eyebrow">What I've Built</div>
+    <h2>Featured Projects & Work</h2>
+    <p style="margin-top:10px">Practical applications combining programming fundamentals with real-world utility.</p>
+    
+    <div class="grid-4">
+      <!-- Project 1 -->
+      <div class="service-card">
+        <div class="service-label">HTML, CSS, JS</div>
+        <h3>Personal Portfolio</h3>
+        <p>A fully responsive personal portfolio showcasing projects, technical skills, and achievements. Deployed for public access with structured data sections.</p>
+      </div>
+      
+      <!-- Project 2 -->
+      <div class="service-card">
+        <div class="service-label">Python</div>
+        <h3>Expense Tracker</h3>
+        <p>A CLI application to record and manage daily student expenses using loops, conditionals, lists, and file handling. Includes automated summary generation.</p>
+      </div>
+      
+      <!-- Project 3 -->
+      <div class="service-card">
+        <div class="service-label">Java & OOP</div>
+        <h3>Student Management</h3>
+        <p>A modular application utilizing object-oriented principles and Java collections to add, search, update, and delete student records securely.</p>
+      </div>
+      
+      <!-- Project 4 -->
+      <div class="service-card">
+        <div class="service-label">Brand & Gaming</div>
+        <h3>PS Esports India</h3>
+        <p>Founder of an esports and content identity. Managing competitive strategies, content creation, and digital community building.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ACHIEVEMENTS & MILESTONES
+     ============================================================ -->
+<section id="achievements" class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Milestones</div>
+    <h2>Continuous Learning</h2>
+    <div class="grid-5">
+      <div class="field-card">
+        <div class="field-icon">💯</div>
+        <h4>100+ Problems</h4>
+        <p>Solved beginner-level programming problems (loops, patterns).</p>
+      </div>
+      <div class="field-card">
+        <div class="field-icon">🏆</div>
+        <h4>3 Hackathons</h4>
+        <p>Actively participated in competitive coding and tech events.</p>
+      </div>
+      <div class="field-card">
+        <div class="field-icon">⌨️</div>
+        <h4>Java & Python</h4>
+        <p>Built multiple exercises to solidify programming fundamentals.</p>
+      </div>
+      <div class="field-card">
+        <div class="field-icon">🧠</div>
+        <h4>DSA Basics</h4>
+        <p>Practiced arrays, strings, searching, and sorting algorithms.</p>
+      </div>
+      <div class="field-card">
+        <div class="field-icon">⚙️</div>
+        <h4>Dev Tools</h4>
+        <p>Proficient in Git, GitHub, and VS Code environments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CURRENT FOCUS & VISION
+     ============================================================ -->
+<section id="vision">
+  <div class="container">
+    <div class="eyebrow">The Startup Mindset</div>
+    <h2>Building for the Future</h2>
+    <div class="grid-2">
+      <div class="course-card">
+        <div class="course-level">Currently Learning</div>
+        <h3>Backend Development</h3>
+        <p>Transitioning from static frontend builds to dynamic architectures. Learning how servers, databases, and APIs interact to support robust web applications and data pipelines.</p>
+      </div>
+      <div class="course-card">
+        <div class="course-level">The Vision</div>
+        <h3>Entrepreneurship</h3>
+        <p>I don't just want to write code; I want to build products. I am actively studying market gaps, participating in hackathons, and preparing to launch technology-driven startups that create genuine impact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section id="contact" class="section-alt">
+  <div class="container">
+    <div class="eyebrow">Let's Connect</div>
+    <h2>Ready to build something?</h2>
+    <p style="margin-top:10px">Whether it is a hackathon collaboration, an open-source project, or a quick chat about tech, my inbox is open.</p>
+    
+    <div class="contact-wrap">
+      <div class="contact-item">
+        <h4>Location & Academics</h4>
+        <p><strong>City:</strong> Delhi</p>
+        <p><strong>University:</strong> CBSOT / GLA University</p>
+      </div>
+      <div class="contact-item">
+        <h4>Direct Contact</h4>
+        <p><strong>Email:</strong> <a href="mailto:PRAVEENKUMARPS7206@GMAIL.COM">PRAVEENKUMARPS7206@GMAIL.COM</a></p>
+        <p><strong>Phone:</strong> 9772516035</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <p>© 2026 Praveen Kumar. Built with passion.</p>
+  </div>
+</footer>
+
+<script>
+  // Simple Theme Toggle Script
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    if (currentTheme === 'dark') {
+      document.documentElement.removeAttribute('data-theme');
+      themeToggle.textContent = '🌙';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = '☀️';
+    }
+  });
+
+  // Mobile Menu Toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    menuBtn.textContent = mobileMenu.classList.contains('open') ? '✕' : '☰';
+  });
+</script>
+
+</body>
+</html>
